@@ -18,8 +18,8 @@ document.addEventListener('keydown',event=>{
 const contactForm=$('regForm');
 contactForm.addEventListener('submit',()=>{
   const name=$('nombre'),contact=$('contacto'),role=$('rol');
-  const validContact=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contact.value.trim())||/^\\+?[\\d\\s()\\-]{7,15}$/.test(contact.value.trim());
+  const validContact=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.value.trim())||/^\+?[\d\s()\-]{7,15}$/.test(contact.value.trim());
   [name,contact,role].forEach(field=>field.removeAttribute('aria-invalid'));
   const firstInvalid=!name.value.trim()?name:!contact.value.trim()||!validContact?contact:!role.value?role:null;
   if(firstInvalid){firstInvalid.setAttribute('aria-invalid','true');firstInvalid.focus();}
-});
+},true);
