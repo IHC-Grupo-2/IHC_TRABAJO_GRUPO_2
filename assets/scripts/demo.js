@@ -154,8 +154,8 @@ if(exportHistoryButton){exportHistoryButton.addEventListener('click',()=>{
   if(!state.log.length){notify('Todavía no hay eventos para exportar.');return;}
   // Solo información simulada de esta sesión. No se envía a un servidor.
   const quote=value=>'"'+String(value).replace(/"/g,'""')+'"';
-  const csv='Hora,Tipo,Descripción\\r\\n'+state.log.slice().reverse().map(item=>[item.time,item.type,item.text].map(quote).join(',')).join('\\r\\n');
-  const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const csv='Hora,Tipo,Descripción\r\n'+state.log.slice().reverse().map(item=>[item.time,item.type,item.text].map(quote).join(',')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const link=document.createElement('a');link.href=url;link.download='resilinet-historial-simulacion.csv';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
