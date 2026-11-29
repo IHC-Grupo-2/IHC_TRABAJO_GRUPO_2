@@ -139,3 +139,25 @@ el('historyFilter').addEventListener('change',renderHistory);
 el('resetDemo').addEventListener('click',()=>location.reload());
 window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
 initializeSOS();renderFamily();renderTriage();renderIncidents();netUpdate();record('info','Sesión iniciada · Quebrada Norte');riskUpdate('green',false);counters();showPage(location.hash.slice(1)||'resumen',false);
+
+// Sprint 2: herramientas de seguimiento y accesibilidad de la demo.
+const incidentCounter=el('incidentCounter');
+const incidentDetails=el('incidentDetails');
+if(incidentCounter&&incidentDetails){
+  const countIncident=()=>{incidentCounter.textContent=incidentDetails.value.length+' de 140 caracteres';};
+  incidentDetails.addEventListener('input',countIncident);
+  el('incidentForm').addEventListener('submit',()=>queueMicrotask(countIncident));
+  countIncident();
+}
+const exportHistoryButton=el('exportHistory');
+if(exportHistoryButton){exportHistoryButton.addEventListener('click',()=>{
+  if(!state.log.length){notify('Todavía no hay eventos para exportar.');return;}
+  // Solo información simulada de esta sesión. No se envía a un servidor.
+  const quote=value=>'"'+String(value).replace(/"/g,'""')+'"';
+  const csv='Hora,Tipo,Descripción\\r\\n'+state.log.slice().reverse().map(item=>[item.time,item.type,item.text].map(quote).join(',')).join('\\r\\n');
+  const blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');link.href=url;link.download='resilinet-historial-simulacion.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  notify('Historial de la simulación exportado a CSV. No contiene datos de emergencias reales.');
+});}
